@@ -1,0 +1,270 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Qualified prospective client project brief and discovery record captured via voice, chat, or form.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Prospective client full name."
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Client company or business name."
+        },
+        "businessEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 180,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Business email address."
+        },
+        "contactNumber": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional phone or WhatsApp contact number."
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Prospect country or region."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "maxLength": 250,
+          "description": "Optional company website URL."
+        },
+        "businessType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Industry or business category."
+        },
+        "selectedServices": {
+          "type": "array",
+          "description": "Selected Mevro AI services (1 to 7 items)."
+        },
+        "operationalProblem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500,
+          "description": "Primary operational bottleneck described by the prospect."
+        },
+        "desiredFeatures": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Requested automation capabilities and workflows."
+        },
+        "expectedOutcome": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "What the prospect wants the AI solution to accomplish."
+        },
+        "preferredTimeline": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Preferred implementation timeline."
+        },
+        "budgetExpectations": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Customer budget expectations if shared."
+        },
+        "customerQuestions": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Questions asked by the prospect during discovery."
+        },
+        "existingSoftware": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Current CRM, calendar, messaging, or database stack."
+        },
+        "weeklyManualHours": {
+          "type": "number",
+          "description": "Approximate weekly hours spent on manual tasks."
+        },
+        "estimatedAutomatablePct": {
+          "type": "number",
+          "description": "Estimated percentage of repetitive tasks suitable for automation."
+        },
+        "estimatedHoursSaved": {
+          "type": "number",
+          "description": "Indicative weekly hours saved calculation."
+        },
+        "quotedTotalUsd": {
+          "type": "number",
+          "description": "Standard combined quote ($200 per service)."
+        },
+        "budgetConfirmed": {
+          "type": "boolean",
+          "description": "Whether the prospect acknowledged the $200/service pricing."
+        },
+        "handoverRequested": {
+          "type": "boolean",
+          "description": "Whether human engineering consultation handover was requested."
+        },
+        "contactPermission": {
+          "type": "boolean",
+          "description": "Explicit visitor permission to store details and contact them."
+        },
+        "leadQualification": {
+          "type": "string",
+          "enum": ["hot", "warm", "cold", "not_qualified"],
+          "description": "Assessed lead qualification tier."
+        },
+        "emailNotificationStatus": {
+          "type": "string",
+          "enum": ["sent", "failed", "pending_config"],
+          "description": "Outcome of backend admin email notification delivery."
+        },
+        "emailNotificationError": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Diagnostic error if admin email notification was not sent."
+        },
+        "additionalFeedback": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Additional prospect comments or feature notes."
+        },
+        "conversationSummary": {
+          "type": "string",
+          "maxLength": 3000,
+          "description": "Structured summary of discovery conversation."
+        },
+        "sourceMode": {
+          "type": "string",
+          "enum": ["voice", "chat", "form"],
+          "description": "Channel used to capture the lead."
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": ["new", "reviewed", "scheduled"],
+          "description": "Internal pipeline status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when lead was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when lead was last updated."
+        }
+      },
+      "required": [
+        "fullName",
+        "businessName",
+        "businessEmail",
+        "contactNumber",
+        "country",
+        "websiteUrl",
+        "businessType",
+        "selectedServices",
+        "operationalProblem",
+        "desiredFeatures",
+        "expectedOutcome",
+        "preferredTimeline",
+        "budgetExpectations",
+        "customerQuestions",
+        "existingSoftware",
+        "weeklyManualHours",
+        "estimatedAutomatablePct",
+        "estimatedHoursSaved",
+        "quotedTotalUsd",
+        "budgetConfirmed",
+        "handoverRequested",
+        "contactPermission",
+        "leadQualification",
+        "emailNotificationStatus",
+        "emailNotificationError",
+        "additionalFeedback",
+        "conversationSummary",
+        "sourceMode",
+        "reviewStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Customer requirement and feature feedback submitted during discovery.",
+      "type": "object",
+      "properties": {
+        "businessType": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Industry or business type."
+        },
+        "preferredPlatform": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Primary customer communication platform."
+        },
+        "requestedFeature": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Requested AI agent capability or workflow improvement."
+        },
+        "missingCapability": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Anything the customer felt was missing from core offerings."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Additional context."
+        },
+        "leadId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional associated lead document ID."
+        },
+        "sourceMode": {
+          "type": "string",
+          "enum": ["voice", "chat", "form"],
+          "description": "Channel used to capture feedback."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when feedback was recorded."
+        }
+      },
+      "required": [
+        "businessType",
+        "preferredPlatform",
+        "requestedFeature",
+        "missingCapability",
+        "notes",
+        "leadId",
+        "sourceMode",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": {
+        "$ref": "#/entities/Lead"
+      },
+      "description": "Stores qualified leads and structured project briefs. Publicly creatable with strict schema validation; readable and manageable strictly by verified Mevro AI admins."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": {
+        "$ref": "#/entities/Feedback"
+      },
+      "description": "Stores customer feature requests and platform feedback. Publicly creatable with strict schema validation; readable and deletable strictly by verified Mevro AI admins."
+    }
+  }
+}

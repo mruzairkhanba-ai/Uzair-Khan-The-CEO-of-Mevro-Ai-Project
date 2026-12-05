@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --background: #000000;
+  --surface: #070A09;
+  --surface-elevated: #0C1210;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --primary: #35E69A;
+  --primary-hover: #28CC86;
+  --secondary-emerald: #0E3F2C;
+  --text-primary: #FFFFFF;
+  --text-secondary: #9CA8A3;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #000000;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes circuitFlow {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes circuitFlowReverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 180;
+  }
+}
+
+@keyframes coreBreathe {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-circuit-flow {
+  stroke-dasharray: 28 152;
+  animation: circuitFlow 4.2s linear infinite;
+}
+
+.animate-circuit-flow-fast {
+  stroke-dasharray: 36 144;
+  animation: circuitFlow 2.1s linear infinite;
+}
+
+.animate-circuit-flow-reverse {
+  stroke-dasharray: 28 152;
+  animation: circuitFlowReverse 4.2s linear infinite;
+}
+
+.animate-core-breathe {
+  animation: coreBreathe 3.4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 6s linear infinite;
+}
+
+@keyframes reviewStepGlide {
+  0% {
+    opacity: 0.25;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-review-step {
+  animation: reviewStepGlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes meetingBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

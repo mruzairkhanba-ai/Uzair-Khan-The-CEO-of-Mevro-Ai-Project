@@ -1,0 +1,146 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'fireworks6198@gmail.com';
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll([
+          'fullName', 'businessName', 'businessEmail', 'contactNumber',
+          'country', 'websiteUrl', 'businessType', 'selectedServices',
+          'operationalProblem', 'desiredFeatures', 'expectedOutcome',
+          'preferredTimeline', 'budgetExpectations', 'customerQuestions',
+          'existingSoftware', 'weeklyManualHours', 'estimatedAutomatablePct',
+          'estimatedHoursSaved', 'quotedTotalUsd', 'budgetConfirmed',
+          'handoverRequested', 'contactPermission', 'leadQualification',
+          'emailNotificationStatus', 'emailNotificationError',
+          'additionalFeedback', 'conversationSummary', 'sourceMode',
+          'reviewStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fullName', 'businessName', 'businessEmail', 'contactNumber',
+          'country', 'websiteUrl', 'businessType', 'selectedServices',
+          'operationalProblem', 'desiredFeatures', 'expectedOutcome',
+          'preferredTimeline', 'budgetExpectations', 'customerQuestions',
+          'existingSoftware', 'weeklyManualHours', 'estimatedAutomatablePct',
+          'estimatedHoursSaved', 'quotedTotalUsd', 'budgetConfirmed',
+          'handoverRequested', 'contactPermission', 'leadQualification',
+          'emailNotificationStatus', 'emailNotificationError',
+          'additionalFeedback', 'conversationSummary', 'sourceMode',
+          'reviewStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.businessName is string && data.businessName.size() >= 1 && data.businessName.size() <= 160
+        && data.businessEmail is string && data.businessEmail.size() >= 5 && data.businessEmail.size() <= 180
+        && data.businessEmail.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.contactNumber is string && data.contactNumber.size() <= 40
+        && data.country is string && data.country.size() <= 80
+        && data.websiteUrl is string && data.websiteUrl.size() <= 250
+        && data.businessType is string && data.businessType.size() >= 1 && data.businessType.size() <= 120
+        && data.selectedServices is list && data.selectedServices.size() >= 1 && data.selectedServices.size() <= 7
+        && data.selectedServices.hasOnly([
+          'whatsapp-sales',
+          'appointment-booking',
+          'customer-support',
+          'lead-qualification',
+          'voice-receptionist',
+          'business-reporting',
+          'custom-workflow'
+        ])
+        && data.operationalProblem is string && data.operationalProblem.size() >= 1 && data.operationalProblem.size() <= 1500
+        && data.desiredFeatures is string && data.desiredFeatures.size() <= 1500
+        && data.expectedOutcome is string && data.expectedOutcome.size() <= 1000
+        && data.preferredTimeline is string && data.preferredTimeline.size() <= 120
+        && data.budgetExpectations is string && data.budgetExpectations.size() <= 160
+        && data.customerQuestions is string && data.customerQuestions.size() <= 1500
+        && data.existingSoftware is string && data.existingSoftware.size() <= 400
+        && data.weeklyManualHours is number && data.weeklyManualHours >= 0 && data.weeklyManualHours <= 168
+        && data.estimatedAutomatablePct is number && data.estimatedAutomatablePct >= 0 && data.estimatedAutomatablePct <= 100
+        && data.estimatedHoursSaved is number && data.estimatedHoursSaved >= 0 && data.estimatedHoursSaved <= 168
+        && data.quotedTotalUsd is number && data.quotedTotalUsd == data.selectedServices.size() * 200
+        && data.budgetConfirmed is bool
+        && data.handoverRequested is bool
+        && data.contactPermission is bool
+        && data.leadQualification in ['hot', 'warm', 'cold', 'not_qualified']
+        && data.emailNotificationStatus in ['sent', 'failed', 'pending_config']
+        && data.emailNotificationError is string && data.emailNotificationError.size() <= 300
+        && data.additionalFeedback is string && data.additionalFeedback.size() <= 1500
+        && data.conversationSummary is string && data.conversationSummary.size() <= 3000
+        && data.sourceMode in ['voice', 'chat', 'form']
+        && data.reviewStatus in ['new', 'reviewed', 'scheduled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFeedback(data) {
+      return data.keys().hasAll([
+          'businessType', 'preferredPlatform', 'requestedFeature',
+          'missingCapability', 'notes', 'leadId', 'sourceMode', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'businessType', 'preferredPlatform', 'requestedFeature',
+          'missingCapability', 'notes', 'leadId', 'sourceMode', 'createdAt'
+        ])
+        && data.businessType is string && data.businessType.size() <= 120
+        && data.preferredPlatform is string && data.preferredPlatform.size() <= 120
+        && data.requestedFeature is string && data.requestedFeature.size() >= 1 && data.requestedFeature.size() <= 1000
+        && data.missingCapability is string && data.missingCapability.size() <= 1000
+        && data.notes is string && data.notes.size() <= 1500
+        && data.leadId is string && data.leadId.size() <= 128
+        && data.sourceMode in ['voice', 'chat', 'form']
+        && data.createdAt is timestamp;
+    }
+
+    match /leads/{leadId} {
+      allow get: if isValidId(leadId) && isVerifiedAdmin();
+      allow list: if isVerifiedAdmin();
+      allow create: if isValidId(leadId)
+        && isValidLead(incoming())
+        && incoming().reviewStatus == 'new'
+        && incoming().contactPermission == true
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(leadId)
+        && isVerifiedAdmin()
+        && isValidLead(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['reviewStatus', 'updatedAt', 'additionalFeedback']);
+      allow delete: if isValidId(leadId) && isVerifiedAdmin();
+    }
+
+    match /feedback/{feedbackId} {
+      allow get: if isValidId(feedbackId) && isVerifiedAdmin();
+      allow list: if isVerifiedAdmin();
+      allow create: if isValidId(feedbackId)
+        && isValidFeedback(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(feedbackId) && isVerifiedAdmin();
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Mevro AI",
+  "description": "Intelligent AI voice sales representative and customized business automation agency — $200 per service.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
