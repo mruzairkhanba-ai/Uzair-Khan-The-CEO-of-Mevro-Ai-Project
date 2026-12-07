@@ -1,4 +1,7 @@
 # Mevro AI – Full AI Agency
+<p align="center">
+  <img src="main.jpng" width="100%" alt="Mevro AI Banner">
+</p>
 
 > An AI-powered business automation platform combining a conversational voice sales assistant, lead capture, and a live multi-agent meeting workspace.
 
